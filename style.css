@@ -691,12 +691,18 @@ img {
   padding: 0.95rem;
   border-radius: 1.35rem;
   border: 1px solid var(--border-strong);
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015)),
-    var(--bg-panel-strong);
+  background: var(--surface);
   box-shadow: var(--shadow);
+  -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
   overflow: hidden;
+}
+
+/* Keep the inactive face in the sizing grid without painting its content. */
+.hero-flip-card:not(.is-flipped) .hero-face--back,
+.hero-flip-card.is-flipped .hero-face--front {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .hero-face::before {
