@@ -514,6 +514,7 @@ img {
 
 .hero-summary-toggle-row {
   margin-top: 0.85rem;
+  text-align: center;
 }
 
 .hero-toggle {
@@ -669,6 +670,7 @@ img {
 
 .hero-flip-card {
   position: relative;
+  display: grid;
   width: 100%;
   min-height: 22rem;
   transform-style: preserve-3d;
@@ -680,8 +682,10 @@ img {
 }
 
 .hero-face {
-  position: absolute;
-  inset: 0;
+  /* Shared grid cell keeps both faces the same size without clipping content. */
+  position: relative;
+  grid-area: 1 / 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   padding: 0.95rem;
@@ -786,6 +790,7 @@ img {
 
   .hero-main--expanded .hero-summary-toggle-row {
     max-width: calc(100% - 43rem);
+    text-align: left;
   }
 
   .hero-main--expanded .hero-badge-row,
@@ -1165,22 +1170,17 @@ footer {
   animation: highlight-fade 2s ease-out forwards;
 }
 
-@media (max-width: 767px) {
-  .hero-heading-row {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .hero-actions--inline {
-    justify-content: flex-start;
-  }
-
+@media (max-width: 1079px) {
   .hero-overlay {
-    position: relative;
-    top: auto;
+    top: calc(100% + 0.75rem);
     right: auto;
-    width: 100%;
-    margin-top: 1rem;
+    left: 50%;
+    width: min(42rem, 100%);
+    transform: translateX(-50%);
+  }
+
+  .hero-overlay--hidden {
+    display: none;
   }
 
   .hero-flip-shell {
@@ -1196,13 +1196,128 @@ footer {
   }
 
   .hero-face {
-    position: relative;
-    inset: auto;
     min-height: 0;
   }
 
-  .hero-face--back {
-    margin-top: -100%;
+  .hero-close {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero {
+    margin-top: 0.5rem;
+  }
+
+  .hero-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem 0.4rem;
+  }
+
+  .hero-intro {
+    display: contents;
+  }
+
+  .hero-heading-row {
+    width: 100%;
+    text-align: center;
+  }
+
+  .hero-actions--inline {
+    margin: 0;
+    gap: 0.4rem;
+    justify-content: center;
+  }
+
+  .hero-summary-toggle-row {
+    margin: 0;
+  }
+
+  .hero-main .btn {
+    min-height: 2.75rem;
+    padding: 0.45rem 0.6rem;
+    font-size: 0.72rem;
+    letter-spacing: 0;
+  }
+
+  .hero-actions--inline .icon {
+    display: none;
+  }
+
+  .hero-mobile-details .hero-subtitle {
+    margin: 0 0 0.65rem;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .hero-mobile-details .hero-badge-row {
+    justify-content: flex-start;
+    gap: 0.4rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .hero-mobile-details .pill {
+    font-size: 0.65rem;
+    letter-spacing: 0.02em;
+    padding: 0.3rem 0.5rem;
+  }
+
+  .hero-face-title {
+    font-size: 1.25rem;
+    line-height: 1.2;
+  }
+
+  .hero-face .hero-summary {
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+
+  .hero-summary + .hero-summary {
+    margin-top: 0.65rem;
+  }
+
+  .hero-creds-grid {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+
+  .hero-panel--compact {
+    padding: 0.65rem;
+  }
+
+  .hero-chip-grid .chip {
+    padding: 0.25rem 0.45rem;
+    font-size: 0.72rem;
+  }
+
+  .hero-chip-grid .chip-dot {
+    display: none;
+  }
+
+  .hero-face-actions .btn {
+    min-height: 2.75rem;
+  }
+
+  #experience {
+    margin-top: 1.35rem;
+  }
+
+  #experience .section-header {
+    gap: 0.35rem;
+  }
+
+  #experience .section-subtitle {
+    margin: 0;
+  }
+
+  #experience .section-divider {
+    display: none;
   }
 
   .nav-links--desktop {
@@ -1269,7 +1384,8 @@ footer {
   }
 
   .hero-name {
-    font-size: clamp(2.35rem, 12vw, 3.25rem);
+    font-size: clamp(1.9rem, 7vw, 2.35rem);
+    line-height: 1.15;
   }
 
   .hero-intro {
@@ -1278,8 +1394,7 @@ footer {
 
   .section-header,
   .project-title-row,
-  .project-footer,
-  .hero-face-top {
+  .project-footer {
     flex-direction: column;
     align-items: flex-start;
   }

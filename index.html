@@ -105,7 +105,7 @@
         </div>
 
       </div>
-      <div class="hero-overlay hero-overlay--hidden" id="hero-summary-card" aria-hidden="true">
+      <div class="hero-overlay hero-overlay--hidden" id="hero-summary-card" aria-hidden="true" inert>
       <div class="hero-flip-shell">
         <div class="hero-flip-card" id="hero-flip-card">
           <article class="hero-face hero-face--front">
@@ -116,6 +116,8 @@
               </div>
               <button id="hero-close-front" class="hero-close" type="button" aria-label="Close summary" data-hero-close>×</button>
             </div>
+
+            <div class="hero-mobile-details" id="hero-mobile-details"></div>
 
             <p class="hero-summary">
               <strong>Majoring Computer Science &amp; Cybersecurity and building data-focused, reliable, pragmatic systems.</strong>
@@ -135,7 +137,7 @@
             </div>
           </article>
 
-          <article class="hero-face hero-face--back">
+          <article class="hero-face hero-face--back" aria-hidden="true" inert>
             <div class="hero-face-top">
               <div>
                 <div class="hero-panel-title">Credentials</div>
@@ -528,6 +530,29 @@
     const heroFlipCard = document.getElementById('hero-flip-card');
     const heroFlipFront = document.getElementById('hero-flip-toggle-front');
     const heroFlipBack = document.getElementById('hero-flip-toggle-back');
+    const heroFrontFace = document.querySelector('.hero-face--front');
+    const heroBackFace = document.querySelector('.hero-face--back');
+    const mobileHero = window.matchMedia('(max-width: 767px)');
+    const heroBadges = document.querySelector('.hero-badge-row');
+    const heroSubtitle = document.querySelector('.hero-subtitle');
+    const heroIntro = document.querySelector('.hero-intro');
+    const heroHeading = document.querySelector('.hero-heading-copy');
+    const mobileDetails = document.getElementById('hero-mobile-details');
+
+    // Move the existing content so mobile and desktop never diverge.
+    function arrangeHeroDetails() {
+      if (mobileHero.matches) {
+        mobileDetails.append(heroSubtitle, heroBadges);
+      } else {
+        heroIntro.prepend(heroBadges);
+        heroHeading.append(heroSubtitle);
+      }
+    }
+    arrangeHeroDetails();
+    mobileHero.addEventListener('change', () => {
+      applyHeroState(false);
+      arrangeHeroDetails();
+    });
 
     // Year in footer
     YEAR_SPAN.textContent = new Date().getFullYear();
@@ -563,15 +588,33 @@
       applyTheme(next);
     });
 
+    function flipHero(flipped, moveFocus = true) {
+      heroFlipCard.classList.toggle('is-flipped', flipped);
+      heroFrontFace.inert = flipped;
+      heroBackFace.inert = !flipped;
+      heroFrontFace.setAttribute('aria-hidden', String(flipped));
+      heroBackFace.setAttribute('aria-hidden', String(!flipped));
+      if (moveFocus) {
+        (flipped ? heroFlipBack : heroFlipFront).focus({ preventScroll: true });
+      }
+    }
+
     function applyHeroState(expanded) {
       if (!heroPanel || !heroToggle || !heroToggleLabel || !heroSummaryPanel) return;
+      if (!expanded && heroPanel.contains(document.activeElement)) {
+        heroToggle.focus({ preventScroll: true });
+      }
       heroSummaryPanel.classList.toggle('hero-main--expanded', expanded);
       heroPanel.classList.toggle('hero-overlay--hidden', !expanded);
+      heroPanel.inert = !expanded;
       heroPanel.setAttribute('aria-hidden', String(!expanded));
       heroToggle.setAttribute('aria-expanded', String(expanded));
       heroToggleLabel.textContent = expanded ? 'Close' : 'Learn more';
       if (!expanded && heroFlipCard) {
-        heroFlipCard.classList.remove('is-flipped');
+        flipHero(false, false);
+      }
+      if (expanded) {
+        document.getElementById('hero-close-front').focus({ preventScroll: true });
       }
     }
 
@@ -586,13 +629,13 @@
 
     if (heroFlipFront && heroFlipCard) {
       heroFlipFront.addEventListener('click', () => {
-        heroFlipCard.classList.add('is-flipped');
+        flipHero(true);
       });
     }
 
     if (heroFlipBack && heroFlipCard) {
       heroFlipBack.addEventListener('click', () => {
-        heroFlipCard.classList.remove('is-flipped');
+        flipHero(false);
       });
     }
 
