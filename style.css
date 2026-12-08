@@ -1531,3 +1531,9 @@ footer {
     opacity: 0;
   }
 }
+
+.timeline-role-note {
+  font-size: 0.8em;
+  color: var(--text-soft);
+  font-weight: 400;
+}

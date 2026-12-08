@@ -38,20 +38,20 @@ Major: Computer Science \quad Minor: Cyber Security\par
 \entry{Databricks Certified Data Analyst Associate}{September 2025}
 
 \section{Work Experience}
-\entry{Research Assistant (AI Engineering) --- Faculty of Engineering, University of Sydney}{Aug 2026 -- Present}
+\entry{AI Engineer (Research Assistant) --- Faculty of Engineering, University of Sydney}{Aug 2026 -- Present}
 \begin{itemize}
-  \item Built and deployed an agentic research-dataset assistant (Python, FastAPI, MapLibre) to the university's Run:ai GPU cluster with \textbf{Okta single sign-on (OIDC + PKCE)} for staff, following an Azure Container Apps pilot with PostgreSQL-backed private workspaces.
+  \item Built and deployed an agentic research-dataset assistant (Python, FastAPI, MapLibre) to the university's Run:ai GPU cluster with \textbf{Okta single sign-on (OIDC + PKCE)} for staff, after an Azure Container Apps pilot.
   \item Isolated LLM-generated Python and ML jobs in a \textbf{Landlock/seccomp-restricted sandbox} (every hostile test job refused); added time-split ML gap-filling (KNN, random forest, gradient boosting vs.\ baseline) and council-level choropleths over 200k-row government datasets. Suite of 509 passing tests.
-  \item Contributed to a shared \textbf{LiteLLM inference gateway} routing Azure AI Foundry and on-campus models: local Docker bootstrap, endpoint fixes, Container Apps deployment debugging and PR review; rehearsed its PostgreSQL migration from Azure to the cluster (78 tables validated).
-  \item Reproduced a student-risk Transformer baseline (78.02\% vs.\ 78.34\% historical), then ran a 10,800-model evaluation study showing the cohort rule explained 86\% of AUC variance vs.\ 1\% for model choice (OULAD); benchmarked three GPU-hosted multimodal LLM endpoints (288 requests).
+  \item Contributed to a shared \textbf{LiteLLM inference gateway} routing Azure AI Foundry and on-campus models: local Docker bootstrap, endpoint fixes, Container Apps deployment debugging and PR review; rehearsed its PostgreSQL migration to the cluster (78 tables validated) and benchmarked three GPU-hosted multimodal LLM endpoints (288 requests).
   \item Built a FastAPI/HTMX biomedical video research workbench on university-hosted LLMs, and prototyped an agent that finds published microscopy tools (e.g.\ Cellpose) and runs them in a network-isolated sandbox on the GPU cluster.
   \item Designed auditable LLM data pipelines for a materials-synthesis database (one model extracts, a second verifies), catching 37 of 40 planted errors on a 150-record sample and producing expert-review workbooks.
-  \item Redesigning the student interface of a Git-teaching VS Code extension from HCI-grounded mockups, and prototyping an agent-driven Playwright recorder that turns UI test scenarios into walkthrough videos.
+  \item Redesigning a Git-teaching VS Code extension's student interface; prototyping an agent-driven Playwright walkthrough recorder.
 \end{itemize}
 
 \entry{Research Assistant --- Faculty of Computer Science, University of Sydney}{Sep 2026 -- Present}
 \begin{itemize}
-  \item Supporting research execution through protocol development, grant-process coordination, data analysis and documentation.
+  \item Reproduced and audited a student-risk early-warning Transformer on 32,593 OULAD enrolments (78.02\% vs.\ 78.34\% historical), identifying train/test student overlap and leakage from already-withdrawn students.
+  \item Designed and directed a \textbf{10,800-model evaluation study} showing the cohort rule explained 86\% of AUC variance vs.\ 1\% for model choice, replicated on a second dataset (200k enrolments) and grounded in a 62-paper literature coding.
 \end{itemize}
 
 \entry{Data Engineering Intern --- LongChass Data Consulting}{Nov 2025 -- Feb 2026}
@@ -59,7 +59,7 @@ Major: Computer Science \quad Minor: Cyber Security\par
   \item Built and optimised Spark-based Databricks pipelines to clean, transform and model large datasets for product analytics and ad-hoc business insights.
 \end{itemize}
 
-\entry{Casual Academic (Tutor) --- School of Computer Science, University of Sydney}{2025 -- Present}
+\entry{Casual Academic (Tutor) --- Faculty of Computer Science, University of Sydney}{2025 -- Present}
 \begin{itemize}
   \item Developed lab material and demonstration videos for INFO1112 (Operating Systems \& Network Platforms) and ISYS2120 (Data \& Information Management).
 \end{itemize}
