@@ -1,0 +1,94 @@
+% Arian Islam -- Resume
+% Build: docker run --rm -v "$PWD":/w -w /w texlive/texlive:latest-medium latexmk -pdf Resume.tex
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,margin=1.45cm,top=1.0cm,bottom=1.0cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{accent}{HTML}{1F3A5F}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\renewcommand{\section}[1]{\par\vspace{7pt}{\large\bfseries\color{accent}#1}\par\vspace{1pt}{\color{accent}\hrule height 0.5pt}\vspace{4pt}}
+
+\setlist[itemize]{leftmargin=1.1em,itemsep=1pt,parsep=0pt,topsep=2pt,label=--}
+
+\newcommand{\entry}[2]{\textbf{#1}\hfill{\small #2}\par}
+\newcommand{\sub}[2]{\textit{#1}\hfill{\small\textit{#2}}\par}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Arian Islam}\\[3pt]
+  \small
+  +61 405 001 077 \;|\;
+  \href{mailto:arianislam.010@gmail.com}{arianislam.010@gmail.com} \;|\;
+  \href{https://github.com/HotelBudapest}{github.com/HotelBudapest} \;|\;
+  \href{https://www.linkedin.com/in/arian-islam-18591b296/}{LinkedIn} \;|\;
+  \href{https://hotelbudapest.github.io/Portfolio-clean/}{Portfolio}
+\end{center}
+
+\section{Education}
+\entry{University of Sydney --- Bachelor of Advanced Computing, Dalyell Scholar}{2023 -- 2027 (expected)}
+Major: Computer Science \quad Minor: Cyber Security\par
+\entry{Databricks Certified Data Analyst Associate}{September 2025}
+
+\section{Work Experience}
+\entry{Research Assistant (AI Engineering) --- Faculty of Engineering, University of Sydney}{Aug 2026 -- Present}
+\begin{itemize}
+  \item Built and deployed an agentic research-dataset assistant (Python, FastAPI, MapLibre) to the university's Run:ai GPU cluster with \textbf{Okta single sign-on (OIDC + PKCE)} for staff, following an Azure Container Apps pilot with PostgreSQL-backed private workspaces.
+  \item Isolated LLM-generated Python and ML jobs in a \textbf{Landlock/seccomp-restricted sandbox} (every hostile test job refused); added time-split ML gap-filling (KNN, random forest, gradient boosting vs.\ baseline) and council-level choropleths over 200k-row government datasets. Suite of 509 passing tests.
+  \item Contributed to a shared \textbf{LiteLLM inference gateway} routing Azure AI Foundry and on-campus models: local Docker bootstrap, endpoint fixes, Container Apps deployment debugging and PR review; rehearsed its PostgreSQL migration from Azure to the cluster (78 tables validated).
+  \item Reproduced a student-risk Transformer baseline (78.02\% vs.\ 78.34\% historical), then ran a 10,800-model evaluation study showing the cohort rule explained 86\% of AUC variance vs.\ 1\% for model choice (OULAD); benchmarked three GPU-hosted multimodal LLM endpoints (288 requests).
+  \item Built a FastAPI/HTMX biomedical video research workbench on university-hosted LLMs, and prototyped an agent that finds published microscopy tools (e.g.\ Cellpose) and runs them in a network-isolated sandbox on the GPU cluster.
+  \item Designed auditable LLM data pipelines for a materials-synthesis database (one model extracts, a second verifies), catching 37 of 40 planted errors on a 150-record sample and producing expert-review workbooks.
+  \item Redesigning the student interface of a Git-teaching VS Code extension from HCI-grounded mockups, and prototyping an agent-driven Playwright recorder that turns UI test scenarios into walkthrough videos.
+\end{itemize}
+
+\entry{Research Assistant --- Faculty of Computer Science, University of Sydney}{Sep 2026 -- Present}
+\begin{itemize}
+  \item Supporting research execution through protocol development, grant-process coordination, data analysis and documentation.
+\end{itemize}
+
+\entry{Data Engineering Intern --- LongChass Data Consulting}{Nov 2025 -- Feb 2026}
+\begin{itemize}
+  \item Built and optimised Spark-based Databricks pipelines to clean, transform and model large datasets for product analytics and ad-hoc business insights.
+\end{itemize}
+
+\entry{Casual Academic (Tutor) --- School of Computer Science, University of Sydney}{2025 -- Present}
+\begin{itemize}
+  \item Developed lab material and demonstration videos for INFO1112 (Operating Systems \& Network Platforms) and ISYS2120 (Data \& Information Management).
+\end{itemize}
+
+\section{Selected Projects}
+\entry{ConfidEase --- \href{https://github.com/HotelBudapest/ConfidEase}{GitHub}}{Python, Flask, spaCy, Hugging Face}
+\begin{itemize}
+  \item NLP web app that compares a resume with a job description, surfaces keyword gaps and generates LLM-based (Flan-T5) improvement suggestions.
+\end{itemize}
+\entry{VimFEx --- \href{https://github.com/HotelBudapest/VimFEx}{GitHub}}{JavaScript, Node.js, PDF.js}
+\begin{itemize}
+  \item Browser-based Vim workspace with modal file navigation, split panes and integrated PDF/text viewers, backed by a Node.js HTTP/filesystem server.
+\end{itemize}
+
+\section{Skills}
+\textbf{Languages:} Python, TypeScript/JavaScript, SQL, Java, C/C++, Ruby, Bash\par
+\textbf{AI \& LLM:} LiteLLM, OpenAI-compatible APIs, agent tool-calling, RAG, model evaluation, scikit-learn, PyTorch\par
+\textbf{Backend \& Data:} FastAPI, Flask, Rails, PostgreSQL, Apache Spark, Databricks, ETL, geospatial data (MapLibre)\par
+\textbf{Cloud \& Infra:} Azure (Container Apps, ACR, PostgreSQL, AI Foundry), Run:ai/Kubernetes, Docker, Okta/OIDC, Linux, Git, GitHub Actions\par
+\textbf{Communication:} IELTS 8.0; stakeholder demos, technical handovers and reports for researchers
+
+\section{Extracurricular}
+\entry{Sydney University Cyber Security Society --- Events Sub-Committee}{2024 -- Present}
+\begin{itemize}
+  \item Helped run 4 events and workshops (30+ participants); designed slides for 2 workshops and contributed to the website.
+\end{itemize}
+\entry{Sydney University Bangladesh Student Association --- Events Director}{2025 -- Present}
+\begin{itemize}
+  \item Led 5 university-funded events averaging 60+ attendees each.
+\end{itemize}
+
+\end{document}
