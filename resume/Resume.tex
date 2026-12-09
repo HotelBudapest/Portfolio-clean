@@ -2,6 +2,10 @@
 % Build: docker run --rm -v "$PWD":/w -w /w texlive/texlive:latest-medium latexmk -pdf Resume.tex
 \documentclass[10pt,a4paper]{article}
 \usepackage[a4paper,margin=1.45cm,top=1.0cm,bottom=1.0cm]{geometry}
+% ATS: map glyphs to Unicode and emit real space characters so parsers read words correctly
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pdfinterwordspaceon
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{microtype}
@@ -17,7 +21,7 @@
 
 \renewcommand{\section}[1]{\par\vspace{7pt}{\large\bfseries\color{accent}#1}\par\vspace{1pt}{\color{accent}\hrule height 0.5pt}\vspace{4pt}}
 
-\setlist[itemize]{leftmargin=1.1em,itemsep=1pt,parsep=0pt,topsep=2pt,label=--}
+\setlist[itemize]{leftmargin=1.1em,itemsep=1pt,parsep=0pt,topsep=2pt,label=--,before=\raggedright}
 
 \newcommand{\entry}[2]{\textbf{#1}\hfill{\small #2}\par}
 \newcommand{\sub}[2]{\textit{#1}\hfill{\small\textit{#2}}\par}
@@ -44,7 +48,7 @@ Major: Computer Science \quad Minor: Cyber Security\par
 \begin{itemize}
   \item Built and deployed an agentic research-dataset assistant (Python, FastAPI, MapLibre) to the university's Run:ai GPU cluster with \textbf{Okta single sign-on (OIDC + PKCE)} for staff, after an Azure Container Apps pilot.
   \item Isolated LLM-generated Python and ML jobs in a \textbf{Landlock/seccomp-restricted sandbox} (every hostile test job refused); added time-split ML gap-filling (KNN, random forest, gradient boosting vs.\ baseline) and council-level choropleths over 200k-row government datasets. Suite of 509 passing tests.
-  \item Contributed to a shared \textbf{LiteLLM inference gateway} routing Azure AI Foundry and on-campus models: local Docker bootstrap, endpoint fixes, Container Apps deployment debugging and PR review; rehearsed its PostgreSQL migration to the cluster (78 tables validated) and benchmarked three GPU-hosted multimodal LLM endpoints (288 requests).
+  \item Contributed to a shared \textbf{LiteLLM inference gateway} routing Azure AI Foundry and on-campus models (Docker bootstrap, Container Apps deployment debugging, PR review); rehearsed its PostgreSQL migration to the cluster (78 tables validated) and benchmarked three GPU-hosted multimodal LLM endpoints.
   \item Built a FastAPI/HTMX biomedical video research workbench on university-hosted LLMs, and prototyped an agent that finds published microscopy tools (e.g.\ Cellpose) and runs them in a network-isolated sandbox on the GPU cluster.
   \item Designed auditable LLM data pipelines for a materials-synthesis database (one model extracts, a second verifies), catching 37 of 40 planted errors on a 150-record sample and producing expert-review workbooks.
   \item Redesigning a Git-teaching VS Code extension's student interface; prototyping an agent-driven Playwright walkthrough recorder.
@@ -53,7 +57,7 @@ Major: Computer Science \quad Minor: Cyber Security\par
 \entry{Research Assistant --- Faculty of Computer Science, University of Sydney}{Sep 2026 -- Present}
 \begin{itemize}
   \item Reproduced and audited a student-risk early-warning Transformer on 32,593 OULAD enrolments (78.02\% vs.\ 78.34\% historical), identifying train/test student overlap and leakage from already-withdrawn students.
-  \item Designed and directed a \textbf{10,800-model evaluation study} showing the cohort rule explained 86\% of AUC variance vs.\ 1\% for model choice, replicated on a second dataset (200k enrolments) and grounded in a 62-paper literature coding.
+  \item Designed and directed a \textbf{10,800-model evaluation study} showing the cohort rule explained 86\% of AUC variance vs.\ 1\% for model choice, replicated on a second dataset (200k enrolments) and grounded in a 62-paper literature review.
 \end{itemize}
 
 \entry{Data Engineering Intern --- LongChass Data Consulting}{Nov 2025 -- Feb 2026}
@@ -67,11 +71,11 @@ Major: Computer Science \quad Minor: Cyber Security\par
 \end{itemize}
 
 \section{Selected Projects}
-\entry{ConfidEase --- \href{https://github.com/HotelBudapest/ConfidEase}{GitHub}}{Python, Flask, spaCy, Hugging Face}
+\entry{ConfidEase --- \href{https://github.com/HotelBudapest/ConfidEase}{github.com/HotelBudapest/ConfidEase}}{Python, Flask, spaCy, Hugging Face}
 \begin{itemize}
   \item NLP web app that compares a resume with a job description, surfaces keyword gaps and generates LLM-based (Flan-T5) improvement suggestions.
 \end{itemize}
-\entry{VimFEx --- \href{https://github.com/HotelBudapest/VimFEx}{GitHub}}{JavaScript, Node.js, PDF.js}
+\entry{VimFEx --- \href{https://github.com/HotelBudapest/VimFEx}{github.com/HotelBudapest/VimFEx}}{JavaScript, Node.js, PDF.js}
 \begin{itemize}
   \item Browser-based Vim workspace with modal file navigation, split panes and integrated PDF/text viewers, backed by a Node.js HTTP/filesystem server.
 \end{itemize}
@@ -86,7 +90,7 @@ Major: Computer Science \quad Minor: Cyber Security\par
 \section{Extracurricular}
 \entry{Sydney University Cyber Security Society --- Events Sub-Committee}{2024 -- Present}
 \begin{itemize}
-  \item Helped run 4 events and workshops (30+ participants); designed slides for 2 workshops and contributed to the website.
+  \item Helped run 4 events and workshops (30+ participants); designed slides for 2 workshops; helped build the website.
 \end{itemize}
 \entry{Sydney University Bangladesh Student Association --- Events Director}{2025 -- Present}
 \begin{itemize}
