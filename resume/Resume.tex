@@ -49,7 +49,7 @@ Major: Computer Science \quad Minor: Cyber Security\par
   \item Built and deployed an agentic research-dataset assistant (Python, FastAPI, MapLibre) to the university's Run:ai GPU cluster with \textbf{Okta single sign-on (OIDC + PKCE)} for staff, after an Azure Container Apps pilot.
   \item Isolated LLM-generated Python and ML jobs in a \textbf{Landlock/seccomp-restricted sandbox} (every hostile test job refused); added time-split ML gap-filling (KNN, random forest, gradient boosting vs.\ baseline) and council-level choropleths over 200k-row government datasets. Suite of 509 passing tests.
   \item Contributed to a shared \textbf{LiteLLM inference gateway} routing Azure AI Foundry and on-campus models (Docker bootstrap, Container Apps deployment debugging, PR review); rehearsed its PostgreSQL migration to the cluster (78 tables validated) and benchmarked three GPU-hosted multimodal LLM endpoints.
-  \item Built a FastAPI/HTMX biomedical video research workbench on university-hosted LLMs, and prototyped an agent that finds published microscopy tools (e.g.\ Cellpose) and runs them in a network-isolated sandbox on the GPU cluster.
+  \item Built a FastAPI/HTMX biomedical video research workbench on university-hosted LLMs, and prototyped an agent that finds published microscopy tools (e.g.\ Cellpose) and runs them in an isolated sandbox on the GPU cluster.
   \item Designed auditable LLM data pipelines for a materials-synthesis database (one model extracts, a second verifies), catching 37 of 40 planted errors on a 150-record sample and producing expert-review workbooks.
   \item Redesigning a Git-teaching VS Code extension's student interface; prototyping an agent-driven Playwright walkthrough recorder.
 \end{itemize}
@@ -57,7 +57,7 @@ Major: Computer Science \quad Minor: Cyber Security\par
 \entry{Research Assistant --- Faculty of Computer Science, University of Sydney}{Sep 2026 -- Present}
 \begin{itemize}
   \item Reproduced and audited a student-risk early-warning Transformer on 32,593 OULAD enrolments (78.02\% vs.\ 78.34\% historical), identifying train/test student overlap and leakage from already-withdrawn students.
-  \item Designed and directed a \textbf{10,800-model evaluation study} showing the cohort rule explained 86\% of AUC variance vs.\ 1\% for model choice, replicated on a second dataset (200k enrolments) and grounded in a 62-paper literature review.
+  \item Designed and directed a \textbf{10,800-model evaluation study} showing the cohort rule explained 86\% of AUC variance vs.\ 1\% for model choice, replicated on a second 200k-enrolment dataset and grounded in a 62-paper literature review.
 \end{itemize}
 
 \entry{Data Engineering Intern --- LongChass Data Consulting}{Nov 2025 -- Feb 2026}
@@ -71,18 +71,19 @@ Major: Computer Science \quad Minor: Cyber Security\par
 \end{itemize}
 
 \section{Selected Projects}
+\entry{Personal RAG --- private local-first document assistant}{Python, FastAPI, React/TypeScript, llama.cpp, Chroma}
+\begin{itemize}
+  \item Web app for querying my own PDFs from laptop or iPhone with no cloud AI: PyMuPDF ingestion, paragraph-aware chunking, MiniLM embeddings in Chroma and a quantised Qwen3-4B on CPU via llama.cpp, with page citations built from retrieval metadata rather than the model.
+  \item Defence-in-depth security: tailnet-only Tailscale access with all services on loopback, signed HttpOnly sessions, login throttling, hardened PDF uploads and strict CSP/origin policies; pytest suite and threat model.
+\end{itemize}
 \entry{ConfidEase --- \href{https://github.com/HotelBudapest/ConfidEase}{github.com/HotelBudapest/ConfidEase}}{Python, Flask, spaCy, Hugging Face}
 \begin{itemize}
   \item NLP web app that compares a resume with a job description, surfaces keyword gaps and generates LLM-based (Flan-T5) improvement suggestions.
 \end{itemize}
-\entry{VimFEx --- \href{https://github.com/HotelBudapest/VimFEx}{github.com/HotelBudapest/VimFEx}}{JavaScript, Node.js, PDF.js}
-\begin{itemize}
-  \item Browser-based Vim workspace with modal file navigation, split panes and integrated PDF/text viewers, backed by a Node.js HTTP/filesystem server.
-\end{itemize}
 
 \section{Skills}
 \textbf{Languages:} Python, TypeScript/JavaScript, SQL, Java, C/C++, Ruby, Bash\par
-\textbf{AI \& LLM:} LiteLLM, OpenAI-compatible APIs, agent tool-calling, RAG, model evaluation, scikit-learn, PyTorch\par
+\textbf{AI \& LLM:} LiteLLM, OpenAI-compatible APIs, agent tool-calling, RAG, local LLMs (llama.cpp), vector search (Chroma), model evaluation, scikit-learn, PyTorch\par
 \textbf{Backend \& Data:} FastAPI, Flask, Rails, PostgreSQL, Apache Spark, Databricks, ETL, geospatial data (MapLibre)\par
 \textbf{Cloud \& Infra:} Azure (Container Apps, ACR, PostgreSQL, AI Foundry), Run:ai/Kubernetes, Docker, Okta/OIDC, Linux, Git, GitHub Actions\par
 \textbf{Communication:} IELTS 8.0; stakeholder demos, technical handovers and reports for researchers
